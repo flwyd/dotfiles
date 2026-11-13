@@ -58,8 +58,8 @@ def OnLspDetached()
   final oldlocals = get(b:, 'lsp9_old_locals', {})
   if !empty(oldlocals)
     # setlocal omnifunc=oldlocals['omnifunc']
-    setlocal tagfunc=oldlocals['tagfunc']
-    setlocal signcolumn=oldlocals['signcolumn']
+    exec printf('setlocal tagfunc=%s', oldlocals['tagfunc'])
+    exec printf('setlocal signcolumn=%s', oldlocals['signcolumn'])
   endif
   silent! unmap <buffer> gd
   silent! unmap <buffer> gD
