@@ -45,6 +45,7 @@ def OnLspAttached()
   nmap <buffer> <silent> gY <cmd>LspPeekTypeDef<CR>
   # gA is not yet defined by vim
   nmap <buffer> <silent> gA <cmd>LspCodeAction<CR>
+  xmap <buffer> <silent> gA <cmd>LspCodeAction<CR>
   # [g and ]g aren't yet defined by vim
   nmap <buffer> <silent> [g <cmd>LspDiag prev<CR>
   nmap <buffer> <silent> ]g <cmd>LspDiag next<CR>
@@ -61,16 +62,17 @@ def OnLspDetached()
     exec printf('setlocal tagfunc=%s', oldlocals['tagfunc'])
     exec printf('setlocal signcolumn=%s', oldlocals['signcolumn'])
   endif
-  silent! unmap <buffer> gd
-  silent! unmap <buffer> gD
-  silent! unmap <buffer> gr
-  silent! unmap <buffer> gR
-  silent! unmap <buffer> gI
-  silent! unmap <buffer> gy
-  silent! unmap <buffer> gY
-  silent! unmap <buffer> gA
-  silent! unmap <buffer> [g
-  silent! unmap <buffer> ]g
-  silent! unmap <buffer> g?
-  silent! unmap <buffer> <Leader>fs
+  silent! nunmap <buffer> gd
+  silent! nunmap <buffer> gD
+  silent! nunmap <buffer> gr
+  silent! nunmap <buffer> gR
+  silent! nunmap <buffer> gI
+  silent! nunmap <buffer> gy
+  silent! nunmap <buffer> gY
+  silent! nunmap <buffer> gA
+  silent! xunmap <buffer> gA
+  silent! nunmap <buffer> [g
+  silent! nunmap <buffer> ]g
+  silent! nunmap <buffer> g?
+  silent! nunmap <buffer> <Leader>fs
 enddef
