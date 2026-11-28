@@ -13,6 +13,4 @@ adifmt validate \
   --required-fields mode \
   --required-fields my_state \
   --required-fields my_pota_ref \
-  --required-fields my_sig \
-  --required-fields my_sig_info \
   "$@"
