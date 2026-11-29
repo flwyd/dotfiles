@@ -53,12 +53,15 @@ syn match ivyNumber /\<0[0-7]\+\(_[0-7]\+\)*\(\.\([0-7]\+\(_[0-7]\+\)*\)\?\)\?\(
 " hexadecimal
 syn match ivyNumber /\<0[xX]\.\?[0-9a-fA-F]\+\(_[0-9a-fA-F]\+\)*\>/
 syn match ivyNumber /\<0[xX][0-9a-fA-F]\+\(_[0-9a-fA-F]\+\)*\.[9-9a-fA-F]\+\(_[0-9a-fA-F]\+\)*\>/
+" complex, allows some invalid syntax like 0o9abcj0b123
+syn match ivyComplexNumber /\<\([0-9]\|0[bBoOxX]\|\.\)\([._]\?[0-9a-fA-F]\+\)*\([eE][+-]\d\+\)\?j\([0-9]\|0[bBoOxX]\|\.\)\([._]\?[0-9a-fA-F]\+\)*\([eE][+-]\d\+\)\?\>/
 
 hi def link ivyComment        Comment
 hi def link ivyCommentTodo    Todo
 hi def link ivyEscape         SpecialChar
 hi def link ivyString         String
 hi def link ivyNumber         Number
+hi def link ivyComplexNumber  Number
 hi def link ivyOperator       Operator
 hi def link ivyPuncOperator   Operator
 hi def link ivyCondition      Conditional
