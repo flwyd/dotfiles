@@ -75,3 +75,10 @@ let g:conjoin_filetypes.portfile = {'trailing': '\\$'}
 " Insert Unicode characters for Raku/Perl6
 " These are two aggressive, prevents bare slash or star
 "let g:raku_unicode_abbrevs = 1
+
+" Get APL unicode by typing Function in English.
+augroup APLinput
+  autocmd!
+  let g:apl_abbrev_file = expand('<sfile>:h') . '/aplabbrev.vim'
+  autocmd FileType apl exec 'source '.g:apl_abbrev_file
+augroup END
