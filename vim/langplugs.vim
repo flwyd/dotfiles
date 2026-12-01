@@ -36,5 +36,7 @@ Plug 'Raku/vim-raku'
 Plug 'elixir-editors/vim-elixir'
 " APL support; justin2004/vim-apl is another fork
 Plug 'zoomlogo/vim-apl'
+" BQN runtime files are inside the language's repo
+Plug 'mlochbaum/BQN', {'rtp': 'editors/vim'}
 " ADIF amateur data interchange format files
 Plug 'https://gitlab.com/Nate_B/vim-adif'

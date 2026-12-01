@@ -76,9 +76,11 @@ let g:conjoin_filetypes.portfile = {'trailing': '\\$'}
 " These are two aggressive, prevents bare slash or star
 "let g:raku_unicode_abbrevs = 1
 
-" Get APL unicode by typing Function in English.
+" Get APL family Unicode by typing Function in English.
 augroup APLinput
   autocmd!
   let g:apl_abbrev_file = expand('<sfile>:h') . '/aplabbrev.vim'
+  let g:bqn_abbrev_file = expand('<sfile>:h') . '/bqnabbrev.vim'
   autocmd FileType apl exec 'source '.g:apl_abbrev_file
+  autocmd FileType bqn exec 'source '.g:bqn_abbrev_file
 augroup END
