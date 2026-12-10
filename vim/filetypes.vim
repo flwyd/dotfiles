@@ -24,6 +24,10 @@ augroup Beeps
   autocmd!
   " Rust uses <> for generic types, but -> for return types and => for match
   autocmd FileType rust setlocal belloff+=showmatch
+  " M ignores backslashes when considering paren matching.  Without this,
+  " `lapply(a, \(x) x)` beeps and % doesn't work
+  " work
+  autocmd FileType r setlocal cpoptions+=M
 augroup END
 
 augroup Tabs
