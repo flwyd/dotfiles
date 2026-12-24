@@ -95,15 +95,21 @@ validatepota "$@" \
   fi
 
   if [[ ! -z $calljson ]]; then
-    jq -r '[.state, .class, .status, .code, .expiration] | @csv' <<< $calljson \
-      | IFS=',' read -r call_state call_class hcstatus code expiration
-    call_class="${call_class//\"/}"
-    call_state="${call_state//\"/}"
-    expiration="${expiration//\"/}"
+    fields=(state class status code expiration current_callsign)
+    jq -r "[.${(j:,.:)fields}] | @csv" <<< $calljson \
+      | IFS=',' read -r call_state call_class hcstatus code expiration cur_call
+    call_class="${(Q)call_class}"
+    call_state="${(Q)call_state}"
+    expiration="${(Q)expiration}"
+    cur_call="${cur_call//\"/}"
     if [[ $hcstatus != "" ]]; then
       echo "${BOLD}*** Status $hcstatus $code for $call $code${NORMAL}"
       ((ERRORS+=1))
       continue
+    fi
+    if [[ $cur_call != "" ]]; then
+      echo "${BOLD} $call is now known as $cur_call${NORMAL}"
+      ((ERRORS+=1))
     fi
     if [[ $pota_match -eq 0 && $state != $call_state ]]; then
       echo "${BOLD}*** $call lives in $call_state, not $state${NORMAL}"
@@ -114,7 +120,6 @@ validatepota "$@" \
       ((ERRORS+=1))
     fi
     if [[ ! -z "$expiration" ]]; then
-      #expires=$(date -j -f %m/%d/%Y $expiration +%Y-%m-%d)
       expires=$(ustoymd "$expiration")
       if [[ $expires < $TODAY ]]; then
         echo "${BOLD}*** $call license expired on $expires${NORMAL}"
